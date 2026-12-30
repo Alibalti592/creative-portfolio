@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://creative-portfolio.ali-balti19999.workers.dev/sitemap.xml
