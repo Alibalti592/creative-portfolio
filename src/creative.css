@@ -394,3 +394,43 @@ figure img { width: 100%; } figcaption { padding-top: 10px; font-size: 16px; max
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* The native cursor returns inside dialogs, which sit above the custom one */
+.locked.has-cursor, .locked.has-cursor * { cursor: auto; } .locked.has-cursor :is(a, a *, button, select, [type="radio"] + span) { cursor: pointer; }
+
+/* Jethur pitch, in the colours of their public site: black, deep green, gold */
+.jt { --ink: #161816; --paper: #fff; --lime: #ddaf17; --green: #1f5440; }
+.jt::backdrop { background: #1f5440; }
+.jt .page-bar { margin: 0; background: var(--ink); color: #fff; }
+.jt section, .jt-hero { padding: clamp(64px, 9vw, 150px) var(--gut); }
+.jt h2 { font: 900 clamp(46px, 9.6vw, 168px)/.84 var(--display); font-stretch: 62%; text-transform: uppercase; letter-spacing: -.015em; text-wrap: balance; }
+.jt h3 { font: 900 clamp(38px, 6.4vw, 108px)/.88 var(--display); font-stretch: 66%; letter-spacing: -.015em; margin-bottom: clamp(24px, 3vw, 48px); }
+.jt h4 { font: 900 clamp(24px, 2.4vw, 40px)/1 var(--display); font-stretch: 80%; margin-bottom: 12px; }
+.jt-big { font-size: clamp(27px, 4vw, 66px); line-height: 1.04; letter-spacing: -.03em; font-weight: 580; max-width: 17em; text-wrap: balance; }
+.jt-lead { font-size: clamp(18px, 1.6vw, 25px); line-height: 1.36; max-width: 32em; }
+.jt-note { font-size: 15px; max-width: 60ch; }
+.jt .jt-hero { background: var(--ink); color: #fff; padding-top: clamp(30px, 5vw, 80px); padding-bottom: clamp(50px, 6vw, 96px); }
+.jt-hero .jt-big { margin-top: clamp(34px, 5vw, 80px); color: var(--lime); } .jt-hero .jt-lead { margin-top: 24px; }
+.jt .jt-roots { background: var(--green); color: #fff; padding-top: 0; }
+.jt-trunk { width: max-content; max-width: 100%; margin: auto; background: var(--lime); color: var(--ink); display: flex; align-items: center; gap: 26px; padding: 20px 28px; } .jt-trunk strong { font: 900 clamp(26px, 3vw, 48px)/1 var(--display); font-stretch: 78%; } .jt-trunk span { font: 700 clamp(26px, 3vw, 46px)/1.2 "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+.jt-roots svg { display: block; width: 100%; height: clamp(120px, 17vw, 260px); } .jt-roots path { fill: none; stroke: #ffffff59; stroke-width: 3; vector-effect: non-scaling-stroke; } .jt-roots path.on { stroke: var(--lime); stroke-width: 8; }
+.jt-who { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.jt-who button { min-height: 64px; padding: 10px 14px; text-align: center; font-weight: 640; line-height: 1.2; box-shadow: inset 0 0 0 2px #ffffff80; } .jt-who button[aria-pressed="true"], .jt-who button:hover { background: var(--lime); color: var(--ink); box-shadow: none; }
+.jt-answer { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: clamp(28px, 6vw, 110px); align-items: center; margin: clamp(34px, 5vw, 72px) 0 28px; }
+.jt-post { aspect-ratio: 4 / 5; background: var(--ink); padding: clamp(22px, 2.4vw, 36px); display: flex; flex-direction: column; animation: swap .45s var(--ease); }
+.jt-post p:first-child { font: 700 clamp(31px, 3.3vw, 50px)/1.42 "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; } .jt-post p:nth-child(2) { margin-top: auto; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.3; color: #ffffffd0; } .jt-post span { margin-top: 18px; padding-top: 14px; border-top: 4px solid var(--lime); font-weight: 620; color: var(--lime); }
+.jt .jt-answer dl div { display: block; border-top: 2px solid #ffffff66; padding: 18px 0; } .jt .jt-answer dt { color: var(--lime); font-weight: 620; margin-bottom: 6px; } .jt-answer dd { font-size: clamp(21px, 2.1vw, 34px); line-height: 1.2; letter-spacing: -.015em; }
+.jt-moves ol, .jt-week ol, .jt-days ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.4vw, 60px); } .jt li p { max-width: 32em; }
+.jt-moves li { border-top: 8px solid var(--green); padding-top: 18px; } .jt-moves li:nth-child(2) { margin-top: clamp(0px, 5vw, 90px); } .jt-moves li:nth-child(3) { margin-top: clamp(0px, 10vw, 180px); }
+.jt .jt-week { background: var(--lime); } .jt-week h3 { margin-bottom: 14px; } .jt-week ol { margin-top: clamp(32px, 4vw, 64px); gap: 10px; } .jt-week li { background: var(--ink); color: #fff; padding: clamp(20px, 2.2vw, 34px); min-height: clamp(240px, 25vw, 400px); display: flex; flex-direction: column; } .jt-week li span { font-weight: 620; color: var(--lime); margin-bottom: auto; padding-bottom: 28px; }
+.jt-days li { border-top: 2px solid var(--ink); padding-top: 14px; } .jt-days li span { display: block; font-weight: 620; color: var(--green); margin-bottom: 14px; }
+.jt-measure { margin-top: clamp(48px, 6vw, 100px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px clamp(24px, 6vw, 110px); } .jt-measure li { padding: 13px 0; border-top: 2px solid var(--ink); font-size: clamp(18px, 1.6vw, 24px); font-weight: 560; } .jt-measure > p { grid-column: 2; }
+.jt .jt-proof { background: var(--ink); color: #fff; } .jt-proof h3 { margin-bottom: 14px; } .jt-proof ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 26px); margin-top: clamp(32px, 4vw, 64px); } .jt-proof a { display: block; text-decoration: none; } .jt-proof img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 14px; } .jt-proof b { display: block; font-size: 19px; color: var(--lime); } .jt-proof a:hover b { text-decoration: underline; }
+.jt .jt-end { background: var(--green); color: #fff; } .jt-end .btn { margin-top: 36px; background: var(--lime); color: var(--ink); } .jt-end .btn:hover { background: #fff; } .jt-end .jt-note { margin-top: 44px; }
+.nav-jt::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; background: #ddaf17; box-shadow: 0 0 0 1.5px #1f5440; }
+@media (max-width: 1000px) { .jt-proof ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nav ul { gap: 13px; } }
+@media (max-width: 760px) {
+  .jt h2 { font-size: 15.5vw; } .jt-roots svg { height: 90px; } .jt-who { grid-template-columns: minmax(0, 1fr); gap: 6px; } .jt-who button { min-height: 50px; text-align: left; }
+  .jt-answer, .jt-moves ol, .jt-week ol, .jt-days ol, .jt-measure { grid-template-columns: minmax(0, 1fr); } .jt-moves li { margin-top: 0 !important; } .jt-week li { min-height: 210px; } .jt-measure > p { grid-column: 1; }
+  .nav ul { gap: 0; }
+}

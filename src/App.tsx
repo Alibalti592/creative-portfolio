@@ -2,12 +2,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Hero from "./Hero";
 import { About, Beyond, CampaignRoom, Capabilities, Contact, Lab, Process } from "./Sections";
 import ProjectPage from "./ProjectPage";
+import JethurPage from "./JethurPage";
 import { projects } from "./data";
 import { scrollToId, useEffects } from "./effects";
+
+// The Jethur pitch in the menu. Set to false to hide the link; #jethur still opens the page.
+const SHOW_JETHUR = true;
 
 const links = [["work", "Work"], ["cases", "Case studies"], ["skills", "Skills"], ["the-other-side", "The other side"], ["about", "About"], ["contact", "Contact"]] as const;
 
 function slugFromHash() {
+  if (location.hash === "#jethur") return "jethur";
   const m = location.hash.match(/^#project-(.+)$/);
   return m && projects.some((p) => p.slug === m[1]) ? m[1] : null;
 }
@@ -43,7 +48,7 @@ export default function App() {
     const a = (e.target as Element).closest("a");
     const href = a?.getAttribute("href");
     if (!a || !href?.startsWith("#") || e.metaKey || e.ctrlKey) return;
-    if (href.startsWith("#project-")) { if (!slug) opener.current = a; return; }
+    if (href === "#jethur" || href.startsWith("#project-")) { setMenu(false); if (!slug) opener.current = a; return; }
     e.preventDefault();
     setMenu(false);
     history.replaceState(null, "", href);
@@ -52,7 +57,7 @@ export default function App() {
 
   const close = useCallback(() => {
     const y = window.scrollY;
-    history.replaceState(null, "", "#work");
+    history.replaceState(null, "", location.hash === "#jethur" ? "#top" : "#work");
     setSlug(null);
     requestAnimationFrame(() => { window.scrollTo(0, y); opener.current?.focus({ preventScroll: true }); });
   }, []);
@@ -64,7 +69,7 @@ export default function App() {
       <nav className={`nav on-${here || "top"} ${menu ? "open" : ""}`} aria-label="Main">
         <a href="#top" className="brand">Ali Balti</a>
         <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
-        <ul id="menu">{links.map(([id, label]) => <li key={id}><a href={`#${id}`} aria-current={here === id ? "true" : undefined}>{label}</a></li>)}</ul>
+        <ul id="menu">{links.map(([id, label]) => <li key={id}><a href={`#${id}`} aria-current={here === id ? "true" : undefined}>{label}</a></li>)}{SHOW_JETHUR && <li><a href="#jethur" className="nav-jt">Jethur</a></li>}</ul>
       </nav>
       <main>
         <Hero />
@@ -80,7 +85,8 @@ export default function App() {
         <button type="button" aria-pressed={!strategy} onClick={() => setStrategy(false)}>The work</button>
         <button type="button" aria-pressed={strategy} onClick={() => setStrategy(true)}>The strategy</button>
       </div>
-      {slug && <ProjectPage slug={slug} onClose={close} />}
+      {slug === "jethur" && <JethurPage onClose={close} />}
+      {slug && slug !== "jethur" && <ProjectPage slug={slug} onClose={close} />}
       <div className="cursor-ring" aria-hidden="true"><span /></div>
       <div className="cursor" aria-hidden="true" />
     </div>
