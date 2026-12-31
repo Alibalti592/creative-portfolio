@@ -4,7 +4,7 @@ import { IMG, projects } from "./data";
 type Slot = { slug: string; img: string; pos: string; w: number };
 const slots: Record<string, Slot> = {
   a: { slug: "hungry", img: "ad-poster.webp", pos: "50% 56%", w: 0.98 },
-  b: { slug: "the-other-side", img: "side-bed.webp", pos: "40% 36%", w: 0.86 },
+  b: { slug: "cuisine-externe", img: "egg.webp", pos: "50% 50%", w: 0.86 },
 };
 
 function Layer({ under }: { under?: boolean }) {

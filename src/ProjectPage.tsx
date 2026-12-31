@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { MEDIA, projects, type Project, type Shot } from "./data";
 import Artwork from "./Artwork";
-import Storyboard from "./Storyboard";
 import PosterMachine from "./PosterMachine";
 import { lockScroll } from "./effects";
 
@@ -46,13 +45,6 @@ function Extra({ p }: { p: Project }) {
           <PosterMachine />
           <p className="small x-label">Below: sample posters from the full tool. The offers in them are made up.</p>
           <div className="x-grid">{p.shots.map((s) => <Figure key={s.src} s={s} />)}</div>
-        </>
-      );
-    case "side":
-      return (
-        <>
-          <Storyboard />
-          <p className="small x-label">Stills generated with AI tools. The other frames are redrawn here as sketches.</p>
         </>
       );
     default:

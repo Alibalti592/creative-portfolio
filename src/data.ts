@@ -1,6 +1,6 @@
 // Every fact on the creative site lives here.
 // Sources: the Delivery Hassan brand files (marketing/instagram), the Cuisine
-// Externe site, THE OTHER SIDE season script, and Ali's marketing CV.
+// Externe site and Ali's marketing CV.
 // Rule: no result, employer or number goes in unless it can be proved.
 
 export const IMG = `${import.meta.env.BASE_URL}img/`;
@@ -13,7 +13,7 @@ export const contact = {
   cvImage: `${IMG}cv.webp`,
 };
 
-export type Kind = "Client work" | "Independent project";
+export type Kind = "Client work";
 
 export type Shot = { src: string; alt: string; note?: string; w: number; h: number };
 
@@ -38,7 +38,7 @@ export type Project = {
   results: string;
   shots: Shot[];
   link?: { label: string; href: string };
-  extra?: "ad" | "grid" | "guide" | "machine" | "side";
+  extra?: "ad" | "grid" | "guide" | "machine";
 };
 
 const post = (n: string, alt: string, note?: string): Shot => ({
@@ -52,7 +52,6 @@ export const categories = [
   "Advertising & campaign concepts",
   "Social media & content creation",
   "Branding & art direction",
-  "Creative storytelling",
   "Experimental projects",
 ] as const;
 
@@ -195,32 +194,9 @@ export const projects: Project[] = [
     link: { label: "Visit Cuisine Externe", href: "https://cuisine-externe-theta.vercel.app" },
   },
   {
-    slug: "the-other-side",
-    title: "THE OTHER SIDE",
-    category: categories[3],
-    kind: "Independent project",
-    client: "My own series",
-    line: "She types a message and deletes it. Something answers.",
-    cover: { src: `${IMG}side-bed.webp`, alt: "A woman lying awake in the dark, her face lit by her phone", w: 558, h: 992 },
-    notes: [
-      { x: 8, y: 12, text: "Vertical, because the story happens on a phone and so do you." },
-      { x: 8, y: 52, text: "The only light in the room is the message." },
-      { x: 8, y: 80, text: "Hook: everyone has deleted one of these." },
-    ],
-    objective: "Find out whether an original story can earn an audience on its own.",
-    audience: "People who watch short vertical video and would rather have a mystery than an explanation.",
-    insight: "Everybody has typed something at night, looked at it, and deleted it.",
-    direction: "Blue darkness, one light source, long silences. Amber is saved for the thing you should be worried about.",
-    execution: "Episode 1 runs 78 seconds: a burst of news about AI, then one woman, one phone and one word that shouldn’t be there. A full season of eight episodes is written.",
-    deliverables: ["Eight-episode season script", "Episode 1, finished", "Shot-by-shot storyboard", "Sound design"],
-    results: "Independent project. No audience numbers to show yet.",
-    shots: [],
-    extra: "side",
-  },
-  {
     slug: "poster-machine",
     title: "The poster machine.",
-    category: categories[4],
+    category: categories[3],
     kind: "Client work",
     client: "Delivery Hassan",
     line: "What if the restaurant could make the next poster without me?",
@@ -256,11 +232,6 @@ export const rules = [
 export type CaseStep = { label: string; head: string; body: string; shot?: Shot; list?: string[] };
 export type Case = { id: string; name: string; kind: Kind; kindNote: string; title: string; steps: CaseStep[] };
 
-const bed = projects[5].cover;
-const face: Shot = { src: `${IMG}side-face.webp`, alt: "A woman staring at her phone in the early morning", w: 558, h: 992 };
-const door: Shot = { src: `${IMG}side-door.webp`, alt: "A woman facing a closed bedroom door in the dark", w: 556, h: 992 };
-const phone: Shot = { src: `${IMG}side-phone.webp`, alt: "A hand holding a dark phone", w: 556, h: 992 };
-
 export const cases: Case[] = [
   {
     id: "delivery-hassan",
@@ -281,28 +252,9 @@ export const cases: Case[] = [
       { label: "Results and learnings", head: "No numbers here yet.", body: "I don’t have verified results, so I’m not going to decorate this step. The first comparison I’ll run: practical posts against food posts, by saves and shares.", shot: post("13", "Une semaine sans courir") },
     ],
   },
-  {
-    id: "the-other-side",
-    name: "THE OTHER SIDE",
-    kind: "Independent project",
-    kindNote: "Self-initiated. No client, no brand, no media budget.",
-    title: "A story that ends in the comments.",
-    steps: [
-      { label: "The brief", head: "Make strangers finish it, then argue about it.", body: "I set this one myself: an original science-fiction series, made for a phone screen.", shot: bed },
-      { label: "Objective", head: "Earn an audience without a brand behind it.", body: "It’s a test. Can an original story, made by one person with AI tools, get people to come back for a second episode?", shot: phone },
-      { label: "Target audience", head: "People who’d rather have the mystery.", body: "Viewers of short vertical video who like working things out, and who feel uneasy about AI without being able to say exactly why.", shot: face },
-      { label: "Audience insight", head: "Everyone has deleted a message at night.", body: "It’s tiny, it’s private and nobody ever talks about it. That makes it a good place to be frightened.", shot: bed },
-      { label: "Creative strategy", head: "Start with the fear everyone shares.", body: "Open on fourteen seconds of news about AI, faster and faster. Then cut to one quiet bedroom, and make it personal.", shot: face },
-      { label: "The big idea", head: "What if something answered the message you never sent?", body: "One question is enough to carry eight episodes.", shot: phone },
-      { label: "Creative execution", head: "78 seconds, and very few words.", body: "Clues are placed early and paid off late. Sound does half of the work: the breath, the buzz, the knock.", shot: door },
-      { label: "Distribution", head: "The pinned comment is part of the script.", body: "Vertical video, one episode at a time. Every episode ends on a question, pinned in the comments. Episode 1 asks: “Who knocked?”", list: ["9:16 video", "60 to 90 seconds", "One pinned question per episode"] },
-      { label: "KPIs and measurement", head: "Theories matter more than likes.", body: "If people write their own explanation, the story works.", list: ["Viewers still there at the final knock", "Comments that answer the question", "Viewers who return for Episode 2"] },
-      { label: "Results and learnings", head: "The first lesson was the budget.", body: "There are no audience numbers yet. But Episode 1 taught me that realistic shots of the same character cost more than a solo project can carry, so the look is moving to drawn animation.", shot: door },
-    ],
-  },
 ];
 
-export type Level = "In client work" | "In my own work" | "Developing";
+export type Level = "In client work" | "Developing";
 export const capabilities: { name: string; level: Level; proof: string; shot: string }[] = [
   { name: "Creative strategy", level: "In client work", proof: "One doubt, one post. The plan behind the Delivery Hassan feed.", shot: "post-09" },
   { name: "Campaign ideation", level: "In client work", proof: "A 16-second ad where every dish jumps out of the same box.", shot: "ad-poster" },
@@ -325,17 +277,4 @@ export const processSteps = [
   { name: "Create", text: "Say it the way a neighbour would. Four words, as big as the page allows, with amber on the one that matters." },
   { name: "Execute", text: "Add the proof and the signature. It goes out on day 17, once people already know what the app does." },
   { name: "Analyze", text: "Decide what would count as working before it goes live: the comments it asks for, and the saves." },
-];
-
-export type Cue = "news" | "keys" | "heart" | "tone" | "rope" | "buzz" | "breath" | "knock" | "last";
-export const storyboard: { t: string; see: string; hear: string; cue: Cue; img?: Shot; draw?: "news" | "line" | "strand" | "stars"; screen?: string }[] = [
-  { t: "0:00", see: "News about AI, faster and faster. Then a warning.", hear: "Notifications over a low drone", cue: "news", draw: "news" },
-  { t: "0:14", see: "3:07 in the morning. She types.", hear: "Keys, a clock", cue: "keys", img: phone, screen: "Are you there?" },
-  { t: "0:23", see: "Her thumb waits over send. She deletes it, letter by letter.", hear: "Her heartbeat", cue: "heart", img: bed },
-  { t: "0:30", see: "Somewhere else, a line of light touches still water.", hear: "One long note", cue: "tone", draw: "line" },
-  { t: "0:43", see: "The line starts to rise. One thread in it is amber.", hear: "Rope under tension", cue: "rope", draw: "strand" },
-  { t: "0:58", see: "Morning. 3:07 again. The phone lights up.", hear: "Two buzzes", cue: "buzz", img: phone, screen: "Still." },
-  { t: "1:03", see: "Her face. The screen goes dark.", hear: "Her breath", cue: "breath", img: face },
-  { t: "1:08", see: "The door shakes.", hear: "Three knocks", cue: "knock", img: door },
-  { t: "1:12", see: "Two stars. One of them is dark.", hear: "One more knock", cue: "last", draw: "stars" },
 ];

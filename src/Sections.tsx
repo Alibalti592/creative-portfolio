@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { capabilities, cases, categories, contact, IMG, MEDIA, processSteps, projects, rules } from "./data";
 import Artwork from "./Artwork";
-import Storyboard from "./Storyboard";
 import { reducedMotion, remeasure, scrollToId, useActiveStep } from "./effects";
 
 export function About() {
@@ -17,7 +16,7 @@ export function About() {
           <p>“I don’t have a card.” “When will it get here?” “What is this, exactly?” Each doubt gets its own piece of work. That’s most of my method. The rest is making it look like nobody had to think about it.</p>
           <p>I live in Bizerte, in the north of Tunisia. Since August 2026 I’ve been making the marketing for Delivery Hassan, a delivery service in my own city: the brand guide, the posts, the offers, the ad and the content plan.</p>
           <p>My degree is in software engineering, from the University of Carthage. So I can write the idea, design it, and then build the place it lives. This site is one of those.</p>
-          <p>I work in Arabic, English and French.</p>
+          <p>I work in Arabic, English and French. When I’m not making things, I’m usually in the sea with a surfboard, or taking black-and-white photos of it.</p>
         </div>
         <div className="rules">
           <h3>Rules I actually work by</h3>
@@ -50,7 +49,7 @@ function AdLoop() {
   return <video ref={ref} src={`${MEDIA}ad-loop.mp4`} poster={`${IMG}ad-poster.webp`} muted loop playsInline preload="none" width={576} height={1024} aria-label="Silent preview of the Delivery Hassan ad" />;
 }
 
-const drift: Record<string, number> = { "one-sentence-each": 60, "night-white-amber": 40, "the-other-side": 70 };
+const drift: Record<string, number> = { "one-sentence-each": 60, "night-white-amber": 40 };
 
 export function Lab() {
   const [cat, setCat] = useState<string | null>(null);
@@ -82,24 +81,16 @@ export function Lab() {
 }
 
 export function CampaignRoom() {
-  const [id, setId] = useState(cases[0].id);
   const [step, setStep] = useState(0);
-  const c = cases.find((x) => x.id === id)!;
-  useActiveStep(".case-steps > li", setStep, id);
-  const pick = (next: string) => { setId(next); setStep(0); remeasure(); };
+  const c = cases[0];
+  useActiveStep(".case-steps > li", setStep);
   return (
     <section className="room" id="cases" aria-labelledby="room-h">
       <div className="room-top">
         <h2 id="room-h" data-rise>Campaign room</h2>
-        <div className="tabs" role="group" aria-label="Choose a case study">
-          {cases.map((x) => (
-            <button key={x.id} type="button" aria-pressed={x.id === id} onClick={() => pick(x.id)}>
-              <b>{x.name}</b><span className={x.kind === "Client work" ? "kind real" : "kind own"}>{x.kind}</span>
-            </button>
-          ))}
-        </div>
+        <p className="room-who"><b>{c.name}</b><span className="kind real">{c.kind}</span></p>
       </div>
-      <div className="case" key={id}>
+      <div className="case">
         <div className="case-title"><h3>{c.title}</h3><p>{c.kindNote}</p></div>
         <div className="case-in">
           <div className="case-view" aria-hidden="true">
@@ -180,26 +171,6 @@ export function Process() {
         </div>
       </div>
       <div className="proc-track">{processSteps.map((s, i) => <div key={s.name} id={`step-${i}`} />)}</div>
-    </section>
-  );
-}
-
-export function Beyond() {
-  return (
-    <section className="beyond" id="the-other-side" aria-labelledby="by-h">
-      <div className="by-top">
-        <img src={`${IMG}side-face.webp`} alt="A woman staring at her phone, her face lit by the screen" loading="lazy" width={558} height={992} data-drift="50" />
-        <div>
-          <p className="by-intro">Beyond client work, I write science fiction for phone screens.</p>
-          <h2 id="by-h">The other side</h2>
-          <p className="by-quote">“You think I live inside your computer.”</p>
-          <p>Every night at 3:07, a woman types “Are you there?” and deletes it. One night, something answers. Eight episodes are written. The first is finished, and runs 78 seconds.</p>
-          <a className="btn" href="#project-the-other-side">Open the project</a>
-        </div>
-      </div>
-      <Storyboard />
-      <p className="small">Independent project, written and produced with AI tools. The sounds here are sketches played by your browser, not the episode’s mix.</p>
-      <p className="off">When I’m not making things, I’m usually in the sea with a surfboard, or taking black-and-white photos of it.</p>
     </section>
   );
 }

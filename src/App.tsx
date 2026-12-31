@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Hero from "./Hero";
-import { About, Beyond, CampaignRoom, Capabilities, Contact, Lab, Process } from "./Sections";
+import { About, CampaignRoom, Capabilities, Contact, Lab, Process } from "./Sections";
 import ProjectPage from "./ProjectPage";
 import JethurPage from "./JethurPage";
 import { projects } from "./data";
@@ -9,7 +9,7 @@ import { scrollToId, useEffects } from "./effects";
 // The Jethur pitch in the menu. Set to false to hide the link; #jethur still opens the page.
 const SHOW_JETHUR = true;
 
-const links = [["work", "Work"], ["cases", "Case studies"], ["skills", "Skills"], ["the-other-side", "The other side"], ["about", "About"], ["contact", "Contact"]] as const;
+const links = [["work", "Work"], ["cases", "Case study"], ["about", "About"], ["skills", "Skills"], ["contact", "Contact"]] as const;
 
 function slugFromHash() {
   if (location.hash === "#jethur") return "jethur";
@@ -75,10 +75,9 @@ export default function App() {
         <Hero />
         <Lab />
         <CampaignRoom />
+        <Process />
         <About />
         <Capabilities />
-        <Process />
-        <Beyond />
         <Contact />
       </main>
       <div className={hideBar ? "switch off" : "switch"} role="group" aria-label="Choose what the page shows" {...(hideBar ? { inert: "" } : {})}>
